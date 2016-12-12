@@ -1,6 +1,6 @@
 `tacopie::tcp_server` is the class providing TCP Server features.
 
-The tcp_client works entierly `asynchronously`, waiting for the `io_service` to notify whenever a new client wished to connect.
+The tcp_client works entirely `asynchronously`, waiting for the `io_service` to notify whenever a new client wished to connect.
 
 
 
@@ -10,7 +10,7 @@ The tcp_client works entierly `asynchronously`, waiting for the `io_service` to 
 # Typedefs
 ## on_new_connection_callback_t
 ```cpp
-  typedef std::function<bool(tcp_client&)> on_new_connection_callback_t;
+  typedef std::function<bool(const std::shared_ptr<tcp_client>&)> on_new_connection_callback_t;
 ```
 
 |Type|Description|
