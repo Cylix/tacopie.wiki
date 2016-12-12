@@ -13,8 +13,8 @@ The tcp_client works `asynchronously`, either for writing and reading operations
 
 This structure is used to store read requests result.
 
-||Type|Field|Description||
-|-----|-----|------------|
+|Type|Field|Description|
+|----|-----|-----------|
 |bool|success|Whether the read operation has succeeded or not. If false, the client has been disconnected|
 |std::vector<char>|buffer|Vector containing the read bytes|
 
@@ -28,8 +28,8 @@ This structure is used to store read requests result.
 
 This structure is used to store write requests result.
 
-||Type|Field|Description||
-|-----|-----|------------|
+|Type|Field|Description|
+|----|-----|-----------|
 |bool|success|Whether the write operation has succeeded or not. If false, the client has been disconnected|
 |std::size_t|size|Number of bytes written|
 
@@ -43,8 +43,8 @@ This structure is used to store write requests result.
 
 This structure is used to store read requests.
 
-||Type|Field|Description||
-|-----|-----|------------|
+|Type|Field|Description|
+|----|-----|-----------|
 |std::size_t|size|Number of bytes to read|
 |tcp_client::async_read_callback_t|async_read_callback|Callback to be called on operation completion|
 
@@ -58,8 +58,8 @@ This structure is used to store read requests.
 
 This structure is used to store write requests.
 
-||Type|Field|Description||
-|-----|-----|------------|
+|Type|Field|Description|
+|----|-----|-----------|
 |std::vector<char>|buffer|Bytes to be written|
 |tcp_client::async_write_callback_t|async_write_callback|Callback to be called on operation completion|
 
@@ -69,8 +69,8 @@ This structure is used to store write requests.
   typedef std::function<void(tcp_client&, const read_result&)> async_read_callback_t;
 ```
 
-||Type|Description||
-|-----|------------|
+|Type|Description|
+|----|-----------|
 |tcp_client&|Reference to the tcp_client that triggered the callback|
 |const read_result&|Result of the operation|
 
@@ -79,7 +79,7 @@ This structure is used to store write requests.
   typedef std::function<void(tcp_client&, const write_result&)> async_write_callback_t;
 ```
 
-||Type|Description||
-|-----|------------|
+|Type|Description|
+|----|-----------|
 |tcp_client&|Reference to the tcp_client that triggered the callback|
 |const write_result&|Result of the operation|
