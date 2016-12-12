@@ -197,7 +197,7 @@ Connect the tcp_client to the given host and port.
 
 **Return value**
 
-Returns nothing but throws in case of initializatio & connection failure.
+Returns nothing but throws in case of initialization & connection failure.
 
 
 
