@@ -15,7 +15,7 @@ The tcp_client works entirely `asynchronously`, waiting for the `io_service` to 
 
 |Type|Description|
 |----|-----------|
-|`tcp_client&`|Reference to the tcp_client that wishes to connect|
+|`const std::shared_ptr<tcp_client>&`|Shared pointer to the tcp_client that wishes to connect|
 |`bool`|Return value. Tells whether the client connection request should be accepted or declined|
 
 
