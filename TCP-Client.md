@@ -15,10 +15,12 @@ The tcp_client works `asynchronously`, either for writing and reading operations
   };
 ```
 
-### Description
+**Description**
+
 This structure is used to store read requests result.
 
-### Fields
+**Fields**
+
 |Type|Field|Description|
 |----|-----|-----------|
 |`bool`|success|Whether the read operation has succeeded or not. If false, the client has been disconnected|
@@ -35,10 +37,12 @@ This structure is used to store read requests result.
   };
 ```
 
-### Description
+**Description**
+
 This structure is used to store write requests result.
 
-### Fields
+**Fields**
+
 |Type|Field|Description|
 |----|-----|-----------|
 |`bool`|success|Whether the write operation has succeeded or not. If false, the client has been disconnected|
@@ -56,10 +60,12 @@ This structure is used to store write requests result.
   };
 ```
 
-### Description
+**Description**
+
 This structure is used to store read requests.
 
-### Fields
+**Fields**
+
 |Type|Field|Description|
 |----|-----|-----------|
 |`std::size_t`|size|Number of bytes to read|
@@ -77,10 +83,12 @@ This structure is used to store read requests.
   };
 ```
 
-### Description
+**Description**
+
 This structure is used to store write requests.
 
-### Fields
+**Fields**
+
 |Type|Field|Description|
 |----|-----|-----------|
 |`std::vector<char>`|buffer|Bytes to be written|
@@ -131,15 +139,18 @@ This structure is used to store write requests.
   bool operator==(const tcp_client& rhs) const;
 ```
 
-### Description
+**Description**
+
 Comparison operator overload.
 
-### Parameters
+**Parameters**
+
 |Type|Description|
 |----|-----------|
 |`const tcp_client&`|Reference to the tcp_client to compare with|
 
-### Return value
+**Return value**
+
 Returns true when the underlying sockets are the same (same file descriptor and socket type).
 
 
@@ -151,15 +162,18 @@ Returns true when the underlying sockets are the same (same file descriptor and 
   bool operator!=(const tcp_client& rhs) const;
 ```
 
-### Description
+**Description**
+
 Comparison operator overload.
 
-### Parameters
+**Parameters**
+
 |Type|Description|
 |----|-----------|
 |`const tcp_client&`|Reference to the tcp_client to compare with|
 
-### Return value
+**Return value**
+
 Returns true when the underlying sockets are different (different file descriptor or socket type).
 
 
@@ -170,16 +184,19 @@ Returns true when the underlying sockets are different (different file descripto
   void connect(const std::string& addr, std::uint32_t port);
 ```
 
-### Description
+**Description**
+
 Connect the tcp_client to the given host and port.
 
-### Parameters
+**Parameters**
+
 |Type|Description|
 |----|-----------|
 |`const std::string&`|Hostname|
 |`std::uint32_t|Port|
 
-### Return value
+**Return value**
+
 Returns nothing but throws in case of initializatio & connection failure.
 
 
@@ -189,13 +206,16 @@ Returns nothing but throws in case of initializatio & connection failure.
   void disconnect(void);
 ```
 
-### Description
+**Description**
+
 Disconnect the tcp_client if it was currently connected.
 
-### Parameters
+**Parameters**
+
 None
 
-### Return value
+**Return value**
+
 Returns nothing.
 
 
@@ -206,13 +226,16 @@ Returns nothing.
   bool is_connected(void) const;
 ```
 
-### Description
+**Description**
+
 Indicates whether the tcp_client is connected or not
 
-### Parameters
+**Parameters**
+
 None
 
-### Return value
+**Return value**
+
 Returns true if the tcp_client is connected.
 
 
@@ -223,15 +246,18 @@ Returns true if the tcp_client is connected.
   void async_read(const read_request& request);
 ```
 
-### Description
+**Description**
+
 Queue a read request that will be processed asynchronously as soon as the socket is readable.
 
-### Parameters
+**Parameters**
+
 |Type|Description|
 |----|-----------|
 |`const read_request&`|Read request specifications|
 
-### Return value
+**Return value**
+
 Returns nothing but throws in case of invalid usage (for example, if the tcp_client is not connected).
 
 
@@ -241,15 +267,18 @@ Returns nothing but throws in case of invalid usage (for example, if the tcp_cli
   void async_write(const write_request& request);
 ```
 
-### Description
+**Description**
+
 Queue a write request that will be processed asynchronously as soon as the socket is writable.
 
-### Parameters
+**Parameters**
+
 |Type|Description|
 |----|-----------|
 |`const write_request&`|Write request specifications|
 
-### Return value
+**Return value**
+
 Returns nothing but throws in case of invalid usage (for example, if the tcp_client is not connected).
 
 
@@ -261,14 +290,17 @@ Returns nothing but throws in case of invalid usage (for example, if the tcp_cli
   void set_on_disconnection_handler(const disconnection_handler_t& disconnection_handler);
 ```
 
-### Description
+**Description**
+
 Set the disconnection handler callback.
 The disconnection handler is called whenever the client has been disconnected.
 
-### Parameters
+**Parameters**
+
 |Type|Description|
 |----|-----------|
 |`const disconnection_handler_t&`|The new disconnection handler|
 
-### Return value
+**Return value**
+
 Nothing
