@@ -6,6 +6,8 @@
 The wiki contains documentation for the following elements:
 * [Installation](https://github.com/Cylix/tacopie/wiki/Installation)
 * [Compilation Customization](https://github.com/Cylix/tacopie/wiki/Compilation-and-installation-options)
+* [TCP Server](https://github.com/Cylix/tacopie/wiki/TCP-Server)
+* [TCP Client](https://github.com/Cylix/tacopie/wiki/TCP-Client)
 * [Logger](https://github.com/Cylix/tacopie/wiki/Logger)
 * [Examples](https://github.com/Cylix/tacopie/wiki/Examples)
 
