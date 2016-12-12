@@ -112,7 +112,7 @@ This structure is used to store write requests.
 
 
 
-### async_write_callback_t
+## async_write_callback_t
 ```cpp
   typedef std::function<void(tcp_client&, const write_result&)> async_write_callback_t;
 ```
