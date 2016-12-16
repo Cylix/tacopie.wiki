@@ -144,7 +144,7 @@ None
 
 **Return value**
 
-Returns the `tacopie::tcp_socket` assoiated to the server.
+Returns the `tacopie::tcp_socket` associated to the server.
 
 
 
