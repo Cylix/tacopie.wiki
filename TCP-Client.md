@@ -132,6 +132,24 @@ This structure is used to store write requests.
 
 
 # Methods
+## custom constructor
+```cpp
+  explicit tcp_client(tcp_socket&& socket);
+```
+
+**Description**
+
+Constructor a new `tcp_client` from a `tcp_socket` which is moved (and not copied).
+
+**Parameters**
+
+|Type|Description|
+|----|-----------|
+|`tcp_socket&&`|Reference to the tcp_socket to be moved to initialize the tcp_client|
+
+
+
+
 ## operator==
 ```cpp
   bool operator==(const tcp_client& rhs) const;
