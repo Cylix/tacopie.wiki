@@ -2,5 +2,6 @@
 * [Compilation Customization](https://github.com/Cylix/tacopie/wiki/Compilation-and-installation-options)
 * [TCP Server](https://github.com/Cylix/tacopie/wiki/TCP-Server)
 * [TCP Client](https://github.com/Cylix/tacopie/wiki/TCP-Client)
+* [TCP Socket](https://github.com/Cylix/tacopie/wiki/TCP-Socket)
 * [Logger](https://github.com/Cylix/tacopie/wiki/Logger)
 * [Examples](https://github.com/Cylix/tacopie/wiki/Examples)
