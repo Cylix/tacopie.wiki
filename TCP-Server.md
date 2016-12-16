@@ -126,3 +126,42 @@ None
 **Return value**
 
 Returns true if the tcp_server is running.
+
+
+## get_socket
+```cpp
+  tcp_socket& get_socket(void);
+  const tcp_socket& get_socket(void) const;
+```
+
+**Description**
+
+Retrieves the `tacopie::tcp_socket` associated to the server.
+
+**Parameters**
+
+None
+
+**Return value**
+
+Returns the `tacopie::tcp_socket` assoiated to the server.
+
+
+
+## get_clients
+```cpp
+  const std::list<std::shared_ptr<tacopie::tcp_client>>& get_clients(void) const;
+```
+
+**Description**
+
+Retrieves the list of `tacopie::tcp_client` connected to the server.
+
+**Parameters**
+
+None
+
+**Return value**
+
+Returns the list of `tacopie::tcp_client` connected to the server.
+
