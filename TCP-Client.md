@@ -302,3 +302,23 @@ The disconnection handler is called whenever the client has been disconnected.
 **Return value**
 
 Nothing
+
+
+
+## get_socket
+```cpp
+  tcp_socket& get_socket(void);
+  const tcp_socket& get_socket(void) const;
+```
+
+**Description**
+
+Retrieves the `tacopie::tcp_socket` associated to the client.
+
+**Parameters**
+
+None
+
+**Return value**
+
+Returns the `tacopie::tcp_socket` associated to the client.
