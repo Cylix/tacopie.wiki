@@ -101,7 +101,7 @@ This structure is used to store write requests.
 # Typedefs
 ## async_read_callback_t
 ```cpp
-  typedef std::function<void(const read_result&)> async_read_callback_t;
+  typedef std::function<void(read_result&)> async_read_callback_t;
 ```
 
 |Type|Description|
@@ -113,7 +113,7 @@ This structure is used to store write requests.
 
 ## async_write_callback_t
 ```cpp
-  typedef std::function<void(const write_result&)> async_write_callback_t;
+  typedef std::function<void(write_result&)> async_write_callback_t;
 ```
 
 |Type|Description|
