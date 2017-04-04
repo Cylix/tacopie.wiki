@@ -69,7 +69,7 @@ This structure is used to store read requests.
 |Type|Field|Description|
 |----|-----|-----------|
 |`std::size_t`|size|Number of bytes to read|
-|`tcp_client::async_read_callback_t`|async_read_callback|Callback to be called on operation completion|
+|`tcp_client::async_read_callback_t`|async_read_callback|Callback to be called on a read operation completion, **even though the operation read less bytes than requested**.|
 
 
 
@@ -92,7 +92,7 @@ This structure is used to store write requests.
 |Type|Field|Description|
 |----|-----|-----------|
 |`std::vector<char>`|buffer|Bytes to be written|
-|`tcp_client::async_write_callback_t`|async_write_callback|Callback to be called on operation completion|
+|`tcp_client::async_write_callback_t`|async_write_callback|Callback to be called on a write operation completion, **even though the operation wrote less bytes than requested**.|
 
 
 
