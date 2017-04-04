@@ -230,7 +230,7 @@ Disconnect the tcp_client if it was currently connected.
 
 |Type|Description|
 |----|-----------|
-|`bool`|When sets to true, `disconnect` blocks until the underlying TCP client has been effectively removed from the `io_service` and that all the underlying callbacks complete.|
+|`bool`|When sets to true, `disconnect` blocks until the underlying TCP client has been effectively removed from the `io_service` and that all the underlying callbacks have completed.|
 
 **Return value**
 
