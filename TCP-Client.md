@@ -209,7 +209,7 @@ Connect the tcp_client to the given host and port.
 |Type|Description|
 |----|-----------|
 |`const std::string&`|Hostname|
-|`std::uint32_t|Port|
+|`std::uint32_t`|Port|
 
 **Return value**
 
