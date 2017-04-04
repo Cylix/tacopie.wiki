@@ -219,7 +219,7 @@ Returns nothing but throws in case of initialization & connection failure.
 
 ## disconnect
 ```cpp
-  void disconnect(void);
+  void disconnect(bool wait_for_removal = false);
 ```
 
 **Description**
@@ -228,7 +228,9 @@ Disconnect the tcp_client if it was currently connected.
 
 **Parameters**
 
-None
+|Type|Description|
+|----|-----------|
+|`bool`|When sets to true, `disconnect` blocks until the underlying TCP client has been effectively removed from the `io_service` and that all the underlying callbacks complete.|
 
 **Return value**
 
