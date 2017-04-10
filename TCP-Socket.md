@@ -43,7 +43,7 @@ Create a new `tcp_socket` from existing file descriptor and associated data (hos
 |----|----|-----------|
 |`fd_t`|fd|File descriptor to use to initialize the tcp_socket|
 |`const std::string&`|host|Hostname associated to the file descriptor|
-|`std::uint32_t`|port|Port associated to the file descriptor|
+|`std::uint32_t`|port|Port associated to the file descriptor. If port is 0, host will be considered as a path to a unix socket and port will be ignored.|
 |`type`|t|Type of the socket (server or client)|
 
 
