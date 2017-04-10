@@ -13,7 +13,7 @@ The tcp_client works entirely `asynchronously`, waiting for the `io_service` to 
   typedef std::function<bool(const std::shared_ptr<tcp_client>&)> on_new_connection_callback_t;
 ```
 
-|Type|NDescription|
+|Type|Description|
 |----|-----------|
 |`const std::shared_ptr<tcp_client>&`|Shared pointer to the tcp_client that wishes to connect|
 |`bool`|Return value. Tells whether the client connection request should be accepted or declined|
