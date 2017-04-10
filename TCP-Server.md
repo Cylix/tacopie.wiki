@@ -81,7 +81,7 @@ Start the tcp_server at the given host and port.
 |Type|Name|Description|
 |----|----|-----------|
 |`const std::string&`|host|Hostname|
-|`std::uint32_t|port|Port|
+|`std::uint32_t|port|Port. If port is 0, host will be considered as a path to a unix socket and port will be ignored.|
 |`const on_new_connection_callback_t&`|callback|Callback to call whenever a new client requests to connect|
 
 **Return value**
