@@ -209,7 +209,7 @@ Connect the tcp_client to the given host and port.
 |Type|Name|Description|
 |----|----|-----------|
 |`const std::string&`|addr|Hostname|
-|`std::uint32_t`|port|Port|
+|`std::uint32_t`|port|Port. If port is 0, addr will be considered as a path to a Unix socket and port will be ignored.|
 
 **Return value**
 
