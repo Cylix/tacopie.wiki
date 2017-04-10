@@ -13,7 +13,7 @@ The tcp_client works entirely `asynchronously`, waiting for the `io_service` to 
   typedef std::function<bool(const std::shared_ptr<tcp_client>&)> on_new_connection_callback_t;
 ```
 
-|Type|Description|
+|Type|NDescription|
 |----|-----------|
 |`const std::shared_ptr<tcp_client>&`|Shared pointer to the tcp_client that wishes to connect|
 |`bool`|Return value. Tells whether the client connection request should be accepted or declined|
@@ -33,9 +33,9 @@ Comparison operator overload.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const tcp_server&`|Reference to the tcp_server to compare with|
+|Type|Name|Description|
+|----|----|-----------|
+|`const tcp_server&`|rhs|Reference to the tcp_server to compare with|
 
 **Return value**
 
@@ -56,9 +56,9 @@ Comparison operator overload.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const tcp_server&`|Reference to the tcp_server to compare with|
+|Type|Name|Description|
+|----|----|-----------|
+|`const tcp_server&`|rhs|Reference to the tcp_server to compare with|
 
 **Return value**
 
@@ -78,11 +78,11 @@ Start the tcp_server at the given host and port.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const std::string&`|Hostname|
-|`std::uint32_t|Port|
-|`const on_new_connection_callback_t&`|Callback to call whenever a new client requests to connect|
+|Type|Name|Description|
+|----|----|-----------|
+|`const std::string&`|host|Hostname|
+|`std::uint32_t|port|Port|
+|`const on_new_connection_callback_t&`|callback|Callback to call whenever a new client requests to connect|
 
 **Return value**
 
