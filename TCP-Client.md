@@ -143,9 +143,9 @@ Constructor a new `tcp_client` from a `tcp_socket` which is moved (and not copie
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`tcp_socket&&`|Reference to the tcp_socket to be moved to initialize the tcp_client|
+|Type|Name|Description|
+|----|----|-----------|
+|`tcp_socket&&`|socket|Reference to the tcp_socket to be moved to initialize the tcp_client|
 
 
 
@@ -161,9 +161,9 @@ Comparison operator overload.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const tcp_client&`|Reference to the tcp_client to compare with|
+|Type|Name|Description|
+|----|----|-----------|
+|`const tcp_client&`|rhs|Reference to the tcp_client to compare with|
 
 **Return value**
 
@@ -184,9 +184,9 @@ Comparison operator overload.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const tcp_client&`|Reference to the tcp_client to compare with|
+|Type|Name|Description|
+|----|----|-----------|
+|`const tcp_client&`|rhs|Reference to the tcp_client to compare with|
 
 **Return value**
 
@@ -206,10 +206,10 @@ Connect the tcp_client to the given host and port.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const std::string&`|Hostname|
-|`std::uint32_t`|Port|
+|Type|Name|Description|
+|----|----|-----------|
+|`const std::string&`|addr|Hostname|
+|`std::uint32_t`|port|Port|
 
 **Return value**
 
@@ -228,9 +228,9 @@ Disconnect the tcp_client if it was currently connected.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`bool`|When sets to true, `disconnect` blocks until the underlying TCP client has been effectively removed from the `io_service` and that all the underlying callbacks have completed.|
+|Type|Name|Description|
+|----|----|-----------|
+|`bool`|wait_for_removal|When sets to true, `disconnect` blocks until the underlying TCP client has been effectively removed from the `io_service` and that all the underlying callbacks have completed.|
 
 **Return value**
 
@@ -270,9 +270,9 @@ Queue a read request that will be processed asynchronously as soon as the socket
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const read_request&`|Read request specifications|
+|Type|Name|Description|
+|----|----|-----------|
+|`const read_request&`|request|Read request specifications|
 
 **Return value**
 
@@ -291,9 +291,9 @@ Queue a write request that will be processed asynchronously as soon as the socke
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const write_request&`|Write request specifications|
+|Type|Name|Description|
+|----|----|-----------|
+|`const write_request&`|request|Write request specifications|
 
 **Return value**
 
@@ -315,9 +315,9 @@ The disconnection handler is called whenever the client has been disconnected.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const disconnection_handler_t&`|The new disconnection handler|
+|Type|Name|Description|
+|----|----|-----------|
+|`const disconnection_handler_t&`|disconnection_handler|The new disconnection handler|
 
 **Return value**
 
