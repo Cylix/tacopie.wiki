@@ -39,12 +39,12 @@ Create a new `tcp_socket` from existing file descriptor and associated data (hos
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`fd_t`|File descriptor to use to initialize the tcp_socket|
-|`const std::string&`|Hostname associated to the file descriptor|
-|`std::uint32_t`|Port associated to the file descriptor|
-|`type`|Type of the socket (server or client)|
+|Type|Name|Description|
+|----|----|-----------|
+|`fd_t`|fd|File descriptor to use to initialize the tcp_socket|
+|`const std::string&`|host|Hostname associated to the file descriptor|
+|`std::uint32_t`|port|Port associated to the file descriptor|
+|`type`|t|Type of the socket (server or client)|
 
 
 
@@ -59,9 +59,9 @@ Constructor a new `tcp_socket` from a `tcp_socket` which is moved (and not copie
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`tcp_socket&&`|Reference to the tcp_socket to be moved to initialize the tcp_client|
+|Type|Name|Description|
+|----|----|-----------|
+|`tcp_socket&&`|socket|Reference to the tcp_socket to be moved to initialize the tcp_client|
 
 
 
@@ -79,9 +79,9 @@ Comparison operator overload.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const tcp_socket&`|Reference to the tcp_socket to compare with|
+|Type|Name|Description|
+|----|----|-----------|
+|`const tcp_socket&`|rhs|Reference to the tcp_socket to compare with|
 
 **Return value**
 
@@ -102,9 +102,9 @@ Comparison operator overload.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const tcp_socket&`|Reference to the tcp_socket to compare with|
+|Type|Name|Description|
+|----|----|-----------|
+|`const tcp_socket&`|rhs|Reference to the tcp_socket to compare with|
 
 **Return value**
 
@@ -122,14 +122,14 @@ Returns true when the underlying sockets are different (different file descripto
 
 Read data synchronously from the underlying socket.
 
-Socket must be of type `client` to process this operation.
+The socket must be of type `client` to process this operation.
 If the type of the socket is unknown, the socket type will be set to `client`.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`std::size_t`|Number of bytes to read (might read less than requested)|
+|Type|Name|Description|
+|----|----|-----------|
+|`std::size_t`|size_to_read|Number of bytes to read (might read less than requested)|
 
 **Return value**
 
@@ -146,15 +146,15 @@ Returns the read bytes.
 
 Send data synchronously to the underlying socket.
 
-Socket must be of type `client` to process this operation.
+The socket must be of type `client` to process this operation.
 If the type of the socket is unknown, the socket type will be set to `client`.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const std::vector<char>&`|Buffer containing bytes to be written|
-|std::size_t|Number of bytes to send|
+|Type|Name|Description|
+|----|----|-----------|
+|`const std::vector<char>&`|data|Buffer containing bytes to be written|
+|std::size_t|size_to_write|Number of bytes to send|
 
 **Return value**
 
@@ -172,15 +172,15 @@ Returns the number of bytes that were effectively sent.
 
 Connect the socket to the remote server.
 
-Socket must be of type `client` to process this operation.
+The socket must be of type `client` to process this operation.
 If the type of the socket is unknown, the socket type will be set to `client`.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const std::string&`|Hostname of the target server|
-|std::uint32_t|Port of the target server|
+|Type|Name|Description|
+|----|----|-----------|
+|`const std::string&`|host|Hostname of the target server|
+|std::uint32_t|port|Port of the target server|
 
 
 **Return value**
@@ -199,15 +199,15 @@ Nothing
 
 Binds the socket to the given host and port.
 
-Socket must be of type `server` to process this operation.
+The socket must be of type `server` to process this operation.
 If the type of the socket is unknown, the socket type will be set to `server`.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`const std::string&`|Hostname to be bind to|
-|std::uint32_t|Port to be bind to|
+|Type|Name|Description|
+|----|----|-----------|
+|`const std::string&`|host|Hostname to be bind to|
+|std::uint32_t|port|Port to be bind to|
 
 **Return value**
 
@@ -229,9 +229,9 @@ If the type of the socket is unknown, the socket type will be set to `server`.
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|std::size_t|Size of the queue for incoming connections to be processed by the server|
+|Type|Name|Description|
+|----|----|-----------|
+|std::size_t|max_connection_queue|Size of the queue for incoming connections to be processed by the server|
 
 **Return value**
 
@@ -248,7 +248,7 @@ Nothing.
 
 Accept a new incoming connection.
 
-Socket must be of type `server` to process this operation.
+The socket must be of type `server` to process this operation.
 If the type of the socket is unknown, the socket type will be set to `server`.
 
 **Parameters**
@@ -288,7 +288,7 @@ Nothing.
 
 **Description**
 
-Returns the hostname associated to the underlying socket.
+Returns the hostname associated with the underlying socket.
 
 **Parameters**
 
@@ -307,7 +307,7 @@ Nothing.
 
 **Description**
 
-Returns the port associated to the underlying socket.
+Returns the port associated with the underlying socket.
 
 **Parameters**
 
@@ -327,7 +327,7 @@ Nothing.
 
 **Description**
 
-Returns the type associated to the underlying socket.
+Returns the type associated with the underlying socket.
 
 **Parameters**
 
@@ -350,9 +350,9 @@ Set type, should be used if some operations determining socket type have been do
 
 **Parameters**
 
-|Type|Description|
-|----|-----------|
-|`type`|New type of the socket|
+|Type|Name|Description|
+|----|----|-----------|
+|`type`|t|New type of the socket|
 
 
 **Return value**
