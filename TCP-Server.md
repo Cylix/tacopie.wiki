@@ -92,7 +92,7 @@ Returns nothing but throws in case of initialization & connection failure.
 
 ## stop
 ```cpp
-  void stop(void);
+  void stop(bool wait_for_removal = false, bool recursive_wait_for_removal = true);
 ```
 
 **Description**
@@ -101,7 +101,10 @@ Disconnect the tcp_server if it was currently running.
 
 **Parameters**
 
-None
+|Type|Name|Description|
+|----|----|-----------|
+|`bool`|wait_for_removal|When sets to true, `disconnect` blocks until the underlying TCP server has been effectively removed from the `io_service` and that all the underlying callbacks have completed.|
+|`bool`|recursive_wait_for_removal|When sets to true and wait_for_removal is also set to true, blocks until all the underlying TCP client connected to the TCP server have been effectively removed from the `io_service` and that all the underlying callbacks have completed.|
 
 **Return value**
 
