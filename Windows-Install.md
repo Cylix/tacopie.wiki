@@ -15,8 +15,10 @@ The library is based on `cmake` for the compilation. In order to build the libra
 git clone https://github.com/Cylix/tacopie.git
 # Go inside the the project directory
 cd tacopie
-# Generate the Makefile using CMake
+# Generate the VC++ solution using CMake
 cmake .
+# Generate the VC++ solution using CMake, for x64 platform
+cmake . -G "Visual Studio 15 2017 Win64" # Or any other valid platform/compiler version.
 ```
 
 This will generate a `tacopie.sln` file (that is, a Visual Studio solution).
