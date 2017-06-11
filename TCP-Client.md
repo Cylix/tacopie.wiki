@@ -195,6 +195,45 @@ Returns true when the underlying sockets are different (different file descripto
 
 
 
+## get_host
+```cpp
+  const std::string& get_host(void) const;
+```
+
+**Description**
+
+Returns the hostname associated with the underlying socket.
+
+**Parameters**
+
+None.
+
+**Return value**
+
+Nothing.
+
+
+
+## get_port
+```cpp
+  std::uint32_t get_port(void) const;
+```
+
+**Description**
+
+Returns the port associated with the underlying socket.
+
+**Parameters**
+
+None.
+
+**Return value**
+
+Nothing.
+
+
+
+
 ## connect
 ```cpp
   void connect(const std::string& addr, std::uint32_t port);
