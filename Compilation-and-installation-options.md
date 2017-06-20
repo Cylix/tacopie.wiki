@@ -6,6 +6,17 @@ You can change that location by using a dedicated cmake option:
 cmake -DCMAKE_INSTALL_PREFIX=/destination/path ..
 ```
 
+# Configure select timeout
+By default, `select()` timeout is set to NULL (unlimited timeout), meaning that select will sleep indefinitely until a notification is received.
+
+If this behavior is not desirable, you can configure the `select()` timeout at runtime by using the CMake variable `SELECT_TIMEOUT` and setting it with a **nano-seconds** duration.
+
+```bash
+# Configure select timeout
+cmake .. -DSELECT_TIMEOUT=1000000L
+```
+
+
 # Enable logging
 By default, all lines of code related to logging are suppressed at the preprocessing step.
 
