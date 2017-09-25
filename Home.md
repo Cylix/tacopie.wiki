@@ -2,6 +2,9 @@
 ## What's that?
 `tacopie` is a TCP Client & Server C++11 library.
 
+## Doxygen
+Full documentation is available on [Doxygen](https://cylix.github.io/tacopie/html/annotated.html)
+
 ## Wiki
 The wiki contains documentation for the following elements:
 * [Installation](https://github.com/Cylix/tacopie/wiki/Installation)
