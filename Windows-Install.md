@@ -32,6 +32,15 @@ Then, you can update your VC++ project configuration:
 
 Finally, you just have to include `<tacopie/tacopie>` in your source files.
 
+# Troubleshooting
+
+Sometimes, it appears that CMake does not get along very well with Visual Studio and fails to generate project files with linkage against ws2_32.
+
+If you get errors such as `undefined external symbol _impl_socket`, this is probably the case.
+
+If so, manually add it the link as follow:
+`(tacopie)Project->Properties->Librarian->Additional Dependencies->(input)ws2_32.lib`
+
 # Customizing compilation and installation
 
 Please refer to [this page of the wiki](https://github.com/Cylix/tacopie/wiki/Compilation-and-installation-options).
