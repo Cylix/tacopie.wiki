@@ -57,7 +57,7 @@ Basically, when the io_service is started, the event loop thread is spawned and 
 
 Similarly, num_io_workers threads are spawned inside a thread pool and wait to receive some tasks to process.
 
-When the event loop thread detects a new read (or write event), it will push a new task to be completed by the io workers. The io workers will then process this task and execute all underlying callbacks within them.
+When the event loop thread detects a new read (or write) event, it will push a new task to be completed by the io workers. The io workers will then process this task and execute all underlying callbacks within them.
 
 This means the following things:
 * the io_service requires at least 2 threads to work: 1 event loop thread and at least one io worker.
