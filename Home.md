@@ -12,6 +12,7 @@ The wiki contains documentation for the following elements:
 * [TCP Server](https://github.com/Cylix/tacopie/wiki/TCP-Server)
 * [TCP Client](https://github.com/Cylix/tacopie/wiki/TCP-Client)
 * [TCP Socket](https://github.com/Cylix/tacopie/wiki/TCP-Socket)
+* [IO Service](https://github.com/Cylix/tacopie/wiki/IO-Service)
 * [Logger](https://github.com/Cylix/tacopie/wiki/Logger)
 * [Examples](https://github.com/Cylix/tacopie/wiki/Examples)
 
