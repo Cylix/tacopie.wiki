@@ -24,7 +24,7 @@ tacopie::network::io_service::get_default_io_service();
 When calling this function for the first time, the io service is created. Subsequent calls simply return the instance.
 
 The `num_io_workers` parameter defines the number of workers used by the io_service. Workers are described later on this page.
-On first case, `num_io_workers` is used to spawn the exact number of workers. On subsequent calls, if this number changes, the number of io workers is adjusted (though it should always remain strictly positive).
+On first call, `num_io_workers` is used to spawn the exact number of workers. On subsequent calls, if this number changes, the number of io workers is adjusted (though it should always remain strictly positive).
 
 ## Set the global instance
 `tacopie::network::io_service` defines the following static function:
