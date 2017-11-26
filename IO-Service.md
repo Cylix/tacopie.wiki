@@ -13,7 +13,7 @@ Therefore, a default global instance is provided and used by all your `tcp_clien
 ## Get the global instance
 `tacopie::network::io_service` defines the following static function:
 ```cpp
-const std::shared_ptr<io_service>& tacopie::network::get_default_io_service(std::uint32_t num_io_workers = 1);
+const std::shared_ptr<io_service>& tacopie::network::get_default_io_service(void);
 ```
  
 Therefore, you can access the global io_service instance from anywhere by calling:
@@ -23,9 +23,6 @@ tacopie::network::io_service::get_default_io_service();
 
 When calling this function for the first time, the io service is created. Subsequent calls simply return the instance.
 
-The `num_io_workers` parameter defines the number of workers used by the io_service. Workers are described later on this page.
-On first call, `num_io_workers` is used to spawn the exact number of workers. On subsequent calls, if this number changes, the number of io workers is adjusted (though it should always remain strictly positive).
-
 ## Set the global instance
 `tacopie::network::io_service` defines the following static function:
 ```cpp
@@ -34,7 +31,7 @@ void tacopie::network::set_default_io_service(const std::shared_ptr<io_service>&
  
 Therefore, you can set the global io_service instance from anywhere by calling:
 ```cpp
-tacopie::network::io_service::set_global_instance(some_instance);
+tacopie::network::io_service::set_default_io_service(some_instance);
 ```
 
 This instance accepts `nullptr`.
