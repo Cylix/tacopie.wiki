@@ -44,19 +44,3 @@ However, even though there is a default global instance, it does not mean that t
 You can create as many io_service as you want and assign specific io_service to your `tcp_client` and `tcp_server` instances.
  
 This can be useful in the case you want dedicated io_service for your clients or if you want different io_service configuration on different clients.
-
-# IO workers
-The io_service is designed as follow:
-* 1 thread is in charge of the event loop
-* num_io_workers threads are in charge of processing read and writes callbacks
-
-Basically, when the io_service is started, the event loop thread is spawned and will start poll the underlying socket file descriptors.
-
-Similarly, num_io_workers threads are spawned inside a thread pool and wait to receive some tasks to process.
-
-When the event loop thread detects a new read (or write) event, it will push a new task to be completed by the io workers. The io workers will then process this task and execute all underlying callbacks within them.
-
-This means the following things:
-* the io_service requires at least 2 threads to work: 1 event loop thread and at least one io worker.
-* the number of io workers is flexible: it can be shrunk or increased at runtime.
-* you should not execute blocking or very long tasks in the read and write callbacks, especially if you have very few io workers. Execute short tasks or execute long tasks in your own background thread.
