@@ -32,13 +32,13 @@ cmake .. -DLOGGING_ENABLED=1
 
 # Custom number of io_service workers
 
-The io_service is multithreaded: multiple workers are in charged of IO operations and call the underlying read and write callbacks.
+The tcp_client is multithreaded: multiple workers are in charge of executing the read and write callbacks once the data has been written to or read from the underlying socket. All tcp_client share the same default thread pool returned by `utils::get_default_thread_pool`, except if it has been overridden by `tcp_client::set_thread_pool`.
 
-You can configure the number of workers assigned to the io_service by setting the `IO_SERVICE_NB_WORKERS` CMake variable.
+You can configure the number of workers assigned to the tcp_client by setting the `DEFAULT_THREAD_POOL_SIZE` CMake variable.
 
 ```bash
 # Change the number of io_service workers (default value: 1)
-cmake .. -DIO_SERVICE_NB_WORKERS=1
+cmake .. -DDEFAULT_THREAD_POOL_SIZE=1
 ```
 
 
@@ -46,11 +46,11 @@ cmake .. -DIO_SERVICE_NB_WORKERS=1
 
 TCP Server is initialized is a maximum queue size of incoming connections.
 
-You can configure this queue size by setting the `IO_SERVICE_NB_WORKERS` CMake variable.
+You can configure this queue size by setting the `CONNECTION_QUEUE_SIZE` CMake variable.
 
 ```bash
 # Change the queue size (default value: 1024)
-cmake .. -DIO_SERVICE_NB_WORKERS=1024
+cmake .. -DCONNECTION_QUEUE_SIZE=1024
 ```
 
 
